@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweksha New Ladies Beauty Parlour</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #ffecec; margin: 0; padding: 0;}
+    .container { max-width: 900px; margin: auto; padding: 20px; background: #fffbe7; border-radius: 15px; }
+    header { text-align: center; padding: 28px 0;}
+    h1 { color: #d72660; margin-bottom: 7px;}
+    p { font-size: 18px; }
+    .location, .hours, .contact { margin-bottom: 20px; }
+    .services, .booking, .gallery, .reviews { margin-top: 30px; }
+    .service-list { display: flex; flex-wrap: wrap; gap: 16px;}
+    .service-item { background: #ffcaaf; border-radius: 8px; padding: 13px 16px; flex: 1 1 200px; }
+    label { display: block; margin-bottom: 7px; font-weight: bold;}
+    input, select { width: 95%; padding: 7px; margin-bottom: 16px; border-radius: 5px; border: 1px solid #bbb;}
+    .bookbtn { background: #d72660; color: #fff; border: none; padding: 11px 22px; font-size: 18px; border-radius: 7px; cursor: pointer;}
+    .bookbtn:hover { background: #a01546;}
+    footer { text-align: center; background: #d72660; color: #fff; margin-top: 40px; padding: 12px;}
+  </style>
+  <script>
+    function sendWhatsAppBooking() {
+      let name = document.getElementById('name').value;
+      let mobile = document.getElementById('mobile').value;
+      let service = document.getElementById('service').value;
+      let date = document.getElementById('date').value;
+      let time = document.getElementById('time').value;
+
+      let msg = `Hi Sweksha,\nI want to book "${service}" on ${date} at ${time}.\nMy name is ${name}, mobile ${mobile}.`;
+      let whatsappURL = `https://wa.me/919065347011?text=${encodeURIComponent(msg)}`;
+      window.open(whatsappURL, '_blank');
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sweksha New Ladies Beauty Parlour</h1>
+      <p>Be Beautiful, Be Confident!</p>
+    </header>
+
+    <div class="location">
+      <strong>Location:</strong> Kharagpur, Bihar 811213, India
+    </div>
+    <div class="hours">
+      <strong>Opening Hours:</strong> 10:30 am–7:30 pm (All week)
+    </div>
+    <div class="contact">
+      <strong>Contact:</strong> +91 90653 47011
+    </div>
+
+    <section class="about">
+      <h2>About Us</h2>
+      <p>
+        Sweksha New Ladies Beauty Parlour offers expert hair, skin, and bridal services in a relaxing atmosphere. Our skilled beauticians are dedicated to making you feel your best for every occasion.
+      </p>
+    </section>
+
+    <section class="services">
+      <h2>Our Services</h2>
+      <div class="service-list">
+        <div class="service-item">Hair Cut & Styling</div>
+        <div class="service-item">Bridal Makeup</div>
+        <div class="service-item">Facial & Skincare</div>
+        <div class="service-item">Mehendi Art</div>
+        <div class="service-item">Hair Coloring</div>
+        <div class="service-item">Waxing</div>
+        <div class="service-item">Threading</div>
+        <div class="service-item">Spa</div>
+      </div>
+    </section>
+
+    <section class="booking">
+      <h2>Book a Service</h2>
+      <form onsubmit="event.preventDefault(); sendWhatsAppBooking();">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" required>
+
+        <label for="service">Service:</label>
+        <select id="service" required>
+          <option value="">Choose Service</option>
+          <option>Hair Cut & Styling</option>
+          <option>Bridal Makeup</option>
+          <option>Facial & Skincare</option>
+          <option>Mehendi Art</option>
+          <option>Hair Coloring</option>
+          <option>Waxing</option>
+          <option>Threading</option>
+          <option>Spa</option>
+        </select>
+
+        <label for="date">Preferred Date:</label>
+        <input type="date" id="date" required>
+
+        <label for="time">Preferred Time:</label>
+        <input type="time" id="time" required>
+
+        <button class="bookbtn" type="submit">Book Now via WhatsApp</button>
+      </form>
+    </section>
+
+    <section class="gallery">
+      <h2>Gallery</h2>
+      <p>Ambience and client transformations coming soon!</p>
+    </section>
+
+    <section class="reviews">
+      <h2>Reviews</h2>
+      <p>
+        "Best beauty parlour in town! Professional staff and great ambience." <br>
+        "Loved my bridal makeup; everyone complimented me!" 
+      </p>
+    </section>
+
+    <footer>
+      © 2025 Sweksha New Ladies Beauty Parlour | Kharagpur, Bihar
+    </footer>
+  </div>
+</body>
+</html>
